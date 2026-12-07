@@ -36,5 +36,7 @@ app.get('/health', async (req, res) => {
 
 // 3. API Routes
 import authRoutes from './routes/auth.routes.js';
+import urlRoutes from './routes/url.routes.js';
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/urls', urlRoutes);
 export default app;

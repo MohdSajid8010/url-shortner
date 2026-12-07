@@ -11,7 +11,6 @@ export async function findUserByEmail(email) {
 export async function createUser(email, passwordHash) {
   const sql = 'INSERT INTO users (email, password_hash) VALUES (?, ?)';
   const [result] = await pool.execute(sql, [email, passwordHash]);
-  console.log('New user created with ID:', result);
   return result.insertId; // MySQL gives back the auto-incremented ID
 }
 
