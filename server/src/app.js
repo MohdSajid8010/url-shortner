@@ -15,7 +15,7 @@ app.use(express.json()); // Parses incoming JSON request bodies (req.body)
 app.use(cookieParser()); // Parses cookies from incoming requests (req.cookies)
 
 // 2. Health Check Route (Tests Express + MySQL)
-app.get('/health', async (req, res) => {
+app.get('/', async (req, res) => {
   try {
     // Runs a simple raw SQL query to prove the database responds
     const [rows] = await pool.query('SELECT 1 + 1 AS solution');
@@ -37,6 +37,16 @@ app.get('/health', async (req, res) => {
 // 3. API Routes
 import authRoutes from './routes/auth.routes.js';
 import urlRoutes from './routes/url.routes.js';
+import { globalErrorHandler } from './middlewares/errorMiddleware.js';
+
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/urls', urlRoutes);
+
+app.use((req, res, next) => {
+  const error = new Error(`Route ${req.originalUrl} not found`);
+  error.status = 404;
+  return next(error);
+});
+
+app.use(globalErrorHandler); // Global error handling middleware
 export default app;

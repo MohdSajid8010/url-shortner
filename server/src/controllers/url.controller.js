@@ -1,6 +1,6 @@
-import { shortenUrl , isValidHttpUrl} from '../services/url.service.js';
+import { shortenUrl, isValidHttpUrl } from '../services/url.service.js';
 
-export async function createUrl(req, res) {
+export async function createUrl(req, res, next) {
   try {
     const { originalUrl } = req.body;
 
@@ -18,6 +18,7 @@ export async function createUrl(req, res) {
       data,
     });
   } catch (error) {
-    res.status(500).json({ message: 'Failed to shorten URL', error: error.message });
+    // Pass to your global Express error handler instead of sending a response twice
+    return next(error);
   }
 }

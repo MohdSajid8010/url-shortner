@@ -46,6 +46,6 @@ export async function login(req, res) {
       accessToken,
     });
   } catch (error) {
-    res.status(401).json({ message: error.message }); // 401 = Unauthorized
+    return next(error); // Pass to global error handler
   }
 }
