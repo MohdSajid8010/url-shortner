@@ -19,3 +19,9 @@ export async function findUrlByShortCode(shortCode) {
   const [rows] = await pool.execute(sql, [shortCode]);
   return rows || null;
 }
+
+export async function incrementClickCount(urlId) {
+  const sql = 'UPDATE urls SET click_count = click_count + 1 WHERE id = ?';
+  await pool.execute(sql, [urlId]);
+}
+

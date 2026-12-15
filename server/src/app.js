@@ -38,9 +38,14 @@ app.get('/', async (req, res) => {
 import authRoutes from './routes/auth.routes.js';
 import urlRoutes from './routes/url.routes.js';
 import { globalErrorHandler } from './middlewares/errorMiddleware.js';
+import { redirectUrl } from './controllers/url.controller.js'
+
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/urls', urlRoutes);
+// Public Redirect Route (Keep this at the bottom of your routes!)
+
+app.get('/:shortCode', redirectUrl);
 
 app.use((req, res, next) => {
   const error = new Error(`Route ${req.originalUrl} not found`);

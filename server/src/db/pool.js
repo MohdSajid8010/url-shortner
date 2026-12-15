@@ -10,6 +10,7 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  timezone: 'Z'  // Tells MySQL to return TIMESTAMP columns in UTC
 });
 
 // Function to test connection when server starts

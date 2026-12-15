@@ -1,5 +1,5 @@
 import { nanoid } from 'nanoid';
-import { createShortUrl, findUrlByShortCode } from '../repositories/url.repo.js';
+import { createShortUrl, findUrlByShortCode , incrementClickCount } from '../repositories/url.repo.js';
 
 
 
@@ -36,4 +36,24 @@ export async function shortenUrl(userId, originalUrl) {
     shortCode,
     shortUrl: `${process.env.BASE_URL || 'http://localhost:5000'}/${shortCode}`,
   };
+}
+
+
+
+
+export async function resolveShortUrl(shortCode) {
+  const [urlRecord] = await findUrlByShortCode(shortCode);
+
+  if (!urlRecord) {
+    return null; // Not found
+  }
+
+  // Optional check: If expires_at is set and in the past, treat as expired
+  if (urlRecord.expires_at && new Date(urlRecord.expires_at) < new Date()) {
+    return null;
+  }
+console.log('Incrementing click count for URL ID:', urlRecord); // Debugging line to check the URL ID before incrementing
+  await incrementClickCount(urlRecord.id);
+
+  return urlRecord.original_url;
 }
